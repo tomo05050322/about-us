@@ -675,24 +675,54 @@
     border:1px solid var(--line);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
-    padding:22px 24px;
+    padding:18px 22px;
     display:grid;
-    grid-template-columns:40px 1fr;
-    gap:18px;
+    grid-template-columns:120px 1fr;
+    gap:22px;
+    align-items:start;
+  }
+  .step-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:8px;
   }
   .step-num{
-    width:36px;height:36px;
+    width:30px;height:30px;
     border-radius:50%;
     background:var(--indigo);
     color:#fff;
     display:flex;align-items:center;justify-content:center;
     font-family:'Zen Maru Gothic', sans-serif;
     font-weight:700;
-    font-size:15px;
+    font-size:14px;
     flex-shrink:0;
   }
-  .step-card h4{font-size:15.5px;font-weight:700;margin-bottom:6px;}
-  .step-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin:0;}
+  .step-card h4{font-size:15.5px;font-weight:700;margin:0;line-height:1.5;text-wrap:balance;}
+  .step-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin:0;max-width:62ch;}
+  /* small thumbnail: tap to open the full photo in the lightbox */
+  .step-card .step-thumb{
+    margin:0;
+    width:120px;
+    aspect-ratio:3 / 4;
+  }
+  .step-card .step-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .step-card .step-thumb .zoom-hint{top:6px;right:6px;width:22px;height:22px;}
+  .step-card .step-thumb .zoom-hint svg{width:12px;height:12px;}
+  /* caption stays in the DOM (the lightbox reads it) but is not shown on the small thumbnail */
+  .step-card .step-thumb figcaption{
+    position:absolute;
+    width:1px;height:1px;
+    margin:-1px;padding:0;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
   .photo-slot{
     margin-top:14px;
     border:1px dashed var(--line);
@@ -998,7 +1028,6 @@
     .hero-grid{grid-template-columns:1fr;gap:32px;}
     .about-grid{grid-template-columns:1fr;}
     .reflector-grid{grid-template-columns:1fr;}
-    .step-card{grid-template-columns:36px 1fr;}
     .timeline-year{grid-template-columns:1fr;}
     .year-label{position:static;display:flex;align-items:baseline;gap:10px;margin-bottom:14px;}
     .year-label span{margin-top:0;}
@@ -1015,6 +1044,18 @@
     .navlinks.open{max-height:420px;}
     .navlinks a{padding:14px 28px;border-top:1px solid var(--line);}
     .navtoggle{display:block;}
+  }
+  @media (max-width:520px){
+    .step-card{grid-template-columns:90px 1fr;gap:14px;padding:14px;}
+    .step-card .step-thumb{width:90px;}
+    .step-num{width:26px;height:26px;font-size:13px;}
+    .step-head{gap:10px;margin-bottom:6px;}
+    .step-card h4{font-size:14.5px;}
+    .step-card p{font-size:13px;line-height:1.75;}
+  }
+  @media (max-width:360px){
+    .step-card{grid-template-columns:72px 1fr;gap:12px;padding:12px;}
+    .step-card .step-thumb{width:72px;}
   }
   @media (max-width:520px){
     .wrap{padding:0 18px;}
@@ -1180,63 +1221,58 @@
       <h3 class="subhead reveal">作り方ステップ</h3>
       <div class="steps-list">
         <div class="step-card reveal">
-          <div class="step-num">1</div>
-          <div>
-            <h4>材料をそろえる</h4>
+        <figure class="step-photo step-thumb">
+          <img class="lightbox-img" src="images/step-materials.jpg" width="1000" height="1333" alt="ダイソーで購入した材料一式（すべり止めシート、反射シール、キーホルダーパーツ、両面テープ）" loading="lazy">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
+          <figcaption>今回そろえた材料一式</figcaption>
+        </figure>
+          <div class="step-body">
+            <div class="step-head"><span class="step-num">1</span><h4>材料をそろえる</h4></div>
             <p>すべて100円ショップ（ダイソー）で購入できます。クッションタイプのすべり止めシート（EVAマット素材）、反射シール、両面テープ、キーホルダーパーツを用意しました。</p>
-            <figure class="step-photo">
-              <img class="lightbox-img" src="images/step-materials.jpg" width="1000" height="1333" alt="ダイソーで購入した材料一式（すべり止めシート、反射シール、キーホルダーパーツ、両面テープ）" loading="lazy">
-              <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
-              <figcaption>今回そろえた材料一式</figcaption>
-            </figure>
           </div>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">2</div>
-          <div>
-            <h4>型紙を写す</h4>
+        <figure class="step-photo step-thumb">
+          <img class="lightbox-img" src="images/step-trace.jpg" width="1000" height="1333" alt="EVAマットにハート型の下書きをした様子" loading="lazy">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
+          <figcaption>型紙をあてて下書きする</figcaption>
+        </figure>
+          <div class="step-body">
+            <div class="step-head"><span class="step-num">2</span><h4>型紙を写す</h4></div>
             <p>上でダウンロードした型紙を切り抜き、EVAマットの上にあてて鉛筆やペンで下書きします。星やハートなど、シンプルな形がおすすめです。</p>
-            <figure class="step-photo">
-              <img class="lightbox-img" src="images/step-trace.jpg" width="1000" height="1333" alt="EVAマットにハート型の下書きをした様子" loading="lazy">
-              <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
-              <figcaption>型紙をあてて下書きする</figcaption>
-            </figure>
           </div>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">3</div>
-          <div>
-            <h4>カットする</h4>
+        <figure class="step-photo step-thumb">
+          <img class="lightbox-img" src="images/step-cut.jpg" width="1000" height="1333" alt="下書きに沿って切り抜いたハート型のEVAマット" loading="lazy">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
+          <figcaption>下書きに沿ってカットしたところ</figcaption>
+        </figure>
+          <div class="step-body">
+            <div class="step-head"><span class="step-num">3</span><h4>カットする</h4></div>
             <p>下書きに沿ってカッターやはさみで丁寧に切り抜きます。お子さんが作業する際は、保護者やスタッフが必ず付き添います。</p>
-            <figure class="step-photo">
-              <img class="lightbox-img" src="images/step-cut.jpg" width="1000" height="1333" alt="下書きに沿って切り抜いたハート型のEVAマット" loading="lazy">
-              <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
-              <figcaption>下書きに沿ってカットしたところ</figcaption>
-            </figure>
           </div>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">4</div>
-          <div>
-            <h4>反射材を貼る</h4>
+        <figure class="step-photo step-thumb">
+          <img class="lightbox-img" src="images/step-reflective.jpg" width="1000" height="1333" alt="ハート型のふちに黄色い反射シールを貼り付けた様子" loading="lazy">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
+          <figcaption>反射シールでふちどりして完成</figcaption>
+        </figure>
+          <div class="step-body">
+            <div class="step-head"><span class="step-num">4</span><h4>反射材を貼る</h4></div>
             <p>反射シールを外周に沿って貼り、ふちどるように仕上げます。貼るだけで夜道でもしっかり目立つ反射板になります。</p>
-            <figure class="step-photo">
-              <img class="lightbox-img" src="images/step-reflective.jpg" width="1000" height="1333" alt="ハート型のふちに黄色い反射シールを貼り付けた様子" loading="lazy">
-              <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
-              <figcaption>反射シールでふちどりして完成</figcaption>
-            </figure>
           </div>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">5</div>
-          <div>
-            <h4>完成・夜道で光ることを確認</h4>
+        <figure class="step-photo step-thumb">
+          <img class="lightbox-img" src="images/step-night.jpg" width="1000" height="1333" alt="夜間に車のライトを反射して光る星とハートの反射板" loading="lazy">
+          <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
+          <figcaption>ライトを当てるとこのように反射します</figcaption>
+        </figure>
+          <div class="step-body">
+            <div class="step-head"><span class="step-num">5</span><h4>完成・夜道で光ることを確認</h4></div>
             <p>キリで小さな穴をあけてキーホルダーパーツを通せば、ランドセルやバッグにも取り付けられます。完成した反射板は、車のライトが当たるとくっきりと光ります。登下校時の見守り活動やイベント会場で希望者に配布し、そのまま日常の安全対策として使ってもらいます。</p>
-            <figure class="step-photo">
-              <img class="lightbox-img" src="images/step-night.jpg" width="1000" height="1333" alt="夜間に車のライトを反射して光る星とハートの反射板" loading="lazy">
-              <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v6M8 11h6"></path></svg></span>
-              <figcaption>ライトを当てるとこのように反射します</figcaption>
-            </figure>
           </div>
         </div>
       </div>
@@ -1250,7 +1286,7 @@
             <div class="safety-note" role="note">
               <strong class="safety-title">反射板づくりの内容を変更しています</strong>
               <p>お子さまの安全に配慮し、当日は、このページで紹介している作り方ではなく、<mark>既存の反射板チャームに色を塗る形</mark>に変更しています。</p>
-              <p>上の「作り方ステップ」は、当日の内容とは異なります。</p>
+              <p>下の「作り方ステップ」は、当日の内容とは異なります。</p>
             </div>
             <div class="announce-meta">
               <div>開催日時<b>2026年12月12日（土）11:00〜15:00</b></div>
