@@ -6,10 +6,10 @@
 <meta name="google-site-verification" content="cG3lio03t12UbgQ-xRY0MGbF22b_Kn_ISpOFyWzpRqc" />
 
 <!-- 検索結果に表示されるタイトル（30文字前後） -->
-<title>レインボーの会 | 徳島文理大学 ボランティアサークル【反射板ワークショップ】</title>
+<title>レインボーの会 | 徳島文理大学 ボランティアサークル（防犯・交通安全・地域イベント・ワークショップ｜香川県高松市）</title>
 
 <!-- 検索結果の説明文（80〜100文字程度） -->
-<meta name="description" content="徳島文理大学のボランティアサークル『レインボーの会』公式サイト。100均素材で作る安全・安価な反射板ワークショップの作り方、型紙データ、地域防犯・交通安全活動の取り組みを公開しています。">
+<meta name="description" content="香川県高松市を拠点とする徳島文理大学の公式ボランティアサークル『レインボーの会』（在籍135名）。登下校の見守りや特殊詐欺防止などの防犯活動をはじめ、交通安全教室、子ども向けワークショップ、地域の祭り・イベント運営サポートまで行政・警察と連携して活動しています。">
 
 <!-- キーワード設定 -->
 <meta name="keywords" content="レインボーの会,徳島文理大学,反射板,ワークショップ,作り方,防犯,高松市,ボランティアサークル">
@@ -47,6 +47,7 @@
     --icon-gradient: conic-gradient(from 200deg, #3D6BFF, #17D3AE, #FFCB3D, #FF6E4E, #B463F7, #3D6BFF);
     --radius: 4px;
     --shadow: 0 1px 2px rgba(35,46,59,0.06), 0 8px 24px rgba(35,46,59,0.05);
+    --shadow-hover: 0 2px 4px rgba(35,46,59,0.06), 0 14px 32px rgba(35,46,59,0.12);
   }
 
   html[data-theme="dark"]{
@@ -67,6 +68,7 @@
     --stripe: linear-gradient(90deg, #5B87FF 0%, #2CE7BE 25%, #FFD65C 50%, #FF8B6B 75%, #C583FF 100%);
     --icon-gradient: conic-gradient(from 200deg, #5B87FF, #2CE7BE, #FFD65C, #FF8B6B, #C583FF, #5B87FF);
     --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.3);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,0.4), 0 14px 32px rgba(0,0,0,0.5);
   }
 
   *{box-sizing:border-box;}
@@ -648,7 +650,6 @@
     font-weight:600;
     transition:opacity .2s ease, transform .2s ease;
   }
-  .dl-btn:hover, .dl-btn:focus-visible{opacity:.88;transform:translateY(-1px);}
   .dl-btn svg{width:15px;height:15px;flex-shrink:0;}
   .dl-btn.primary{background:var(--indigo);color:#fff;}
   .dl-btn.secondary{
@@ -975,10 +976,6 @@
     border-radius:20px;
     transition:opacity .2s ease, transform .2s ease;
   }
-  .contact-link:hover, .contact-link:focus-visible{
-    opacity:0.88;
-    transform:translateY(-1px);
-  }
   .contact-link svg{width:14px;height:14px;flex-shrink:0;}
 
   /* ===== Footer ===== */
@@ -1021,6 +1018,36 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none;}
     html{scroll-behavior:auto;}
+  }
+
+  /* ===== Hover lift (cards and buttons) =====
+     The fade-in above uses `transform`, so the lift uses the separate `translate`
+     property: it moves the element exactly like translateY(-3px) without touching
+     the fade-in transition. The fade-in values (opacity .6s / transform .6s) are
+     repeated in the list so those cards animate in exactly as before. */
+  .tcard, .step-card, .partner, .hero-badge, .material-card, .template-card,
+  .announce-card, .contact-card, .dl-btn, .contact-link{
+    transition:opacity .6s ease, transform .6s ease,
+               translate .25s ease, box-shadow .25s ease,
+               background-color .35s ease, border-color .35s ease;
+  }
+  .dl-btn:focus-visible, .contact-link:focus-visible{box-shadow:var(--shadow-hover);}
+  /* pointer devices only: touch screens (hover: none) never get a stuck hover state */
+  @media (hover:hover) and (pointer:fine){
+    .tcard:hover, .step-card:hover, .partner:hover, .hero-badge:hover, .material-card:hover,
+    .template-card:hover, .announce-card:hover, .contact-card:hover, .dl-btn:hover, .contact-link:hover{
+      box-shadow:var(--shadow-hover);
+    }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .tcard:hover, .step-card:hover, .partner:hover, .hero-badge:hover, .material-card:hover,
+    .template-card:hover, .announce-card:hover, .contact-card:hover, .dl-btn:hover, .contact-link:hover{
+      translate:0 -3px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tcard, .step-card, .partner, .hero-badge, .material-card, .template-card,
+    .announce-card, .contact-card, .dl-btn, .contact-link{transition:none;}
   }
 
   /* ===== Responsive ===== */
@@ -1112,7 +1139,7 @@
       <div>
         <div class="eyebrow">香川県高松市｜地域防犯ボランティア</div>
         <h1>子どもも、<span class="nowrap">高齢者も、</span><br>まちごと見守る<span class="accent">虹</span>になる。</h1>
-        <p class="lead">レインボーの会は、登下校の見守りから特殊詐欺被害防止まで、警察・学校・学生と手を取り合いながら地域の安全・安心を支えるボランティアサークルです。</p>
+        <p class="lead">レインボーの会は、登下校の見守りや特殊詐欺被害防止といった防犯活動に加え、交通安全教室、子ども向けワークショップ、地域の祭り・イベントの運営サポートまで、警察・学校・行政と手を取り合いながら地域の安全・安心を支えるボランティアサークルです。</p>
       </div>
       <div class="hero-badge">
         <div class="num">平成17年 4月1日</div>
@@ -1144,13 +1171,13 @@
         <div class="reveal">
           <p>レインボーの会は平成17年（2005年）4月1日に設立された、香川県高松市を拠点とするボランティアサークルです。会の名前には、子ども・高齢者・学生・警察など、立場の異なる人々が色とりどりの帯のようにつながり、地域を見守るという願いが込められています。</p>
           <p>設立以来、志度小学校をはじめとする児童の登下校時の見守り活動を中心に、特殊詐欺被害防止の啓発キャンペーン、年末年始の特別警戒パトロール、地域のお祭りでの防犯ブース運営など、香川県・香川県警察や近隣大学と連携しながら幅広い防犯活動に取り組んできました。</p>
-          <p>令和2年度には香川県防犯活動自主企画提案事業として「地域との交流と協同による防犯活動」を実施するなど、行政と協働した取り組みも継続的に行っています。</p>
+          <p>令和2年度には香川県防犯活動自主企画提案事業として「地域との交流と協同による防犯活動」を実施するなど、行政と協働した取り組みも継続的に行っています。近年は防犯活動にとどまらず、交通安全教室や、お祭り・地域イベントの運営スタッフ、科学教室・親子ワークショップの補助、観光案内（高松市案内クルー）など、子どもから高齢者まで地域の方と関わる活動へと広がっています。</p>
         </div>
         <div class="legend reveal">
           <h3>活動カテゴリー</h3>
           <div class="legend-item"><span class="dot watch"></span>見守り・パトロール活動</div>
           <div class="legend-item"><span class="dot fraud"></span>特殊詐欺被害防止キャンペーン</div>
-          <div class="legend-item"><span class="dot event"></span>地域交流イベント・ブース</div>
+          <div class="legend-item"><span class="dot event"></span>地域交流イベント（祭り運営・科学教室・観光案内）</div>
           <div class="legend-item"><span class="dot award"></span>研修・贈呈式・表彰</div>
         </div>
       </div>
@@ -1286,7 +1313,7 @@
             <div class="safety-note" role="note">
               <strong class="safety-title">反射板づくりの内容を変更しています</strong>
               <p>お子さまの安全に配慮し、当日は、このページで紹介している作り方ではなく、<mark>既存の反射板チャームに色を塗る形</mark>に変更しています。</p>
-              <p>下の「作り方ステップ」は、当日の内容とは異なります。</p>
+              <p>上の「作り方ステップ」は、当日の内容とは異なります。</p>
             </div>
             <div class="announce-meta">
               <div>開催日時<b>2026年12月12日（土）11:00〜15:00</b></div>
