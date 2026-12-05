@@ -201,6 +201,8 @@
   .navlinks a:hover, .navlinks a:focus-visible{color:var(--indigo);}
   .navlinks a[aria-current="true"]{color:var(--indigo);font-weight:700;}
   a.brand{text-decoration:none;color:inherit;min-width:0;}
+  .brand span, a.brand{white-space:nowrap;}
+  @media (max-width:360px){ a.brand{font-size:16px;gap:8px;} }
   .nav{padding-left:max(28px, env(safe-area-inset-left));padding-right:max(28px, env(safe-area-inset-right));}
   .breadcrumb-inner{min-width:0;}
   #breadcrumbCurrent{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -225,6 +227,8 @@
     transition:background-color .35s ease, border-color .35s ease;
   }
   .theme-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;}
+  .theme-btn::before{content:"";position:absolute;top:-8px;bottom:-8px;left:-6px;right:-6px;}
+  .breadcrumb-inner a{padding:8px 0;margin:-8px 0;}
   .theme-btn .knob{
     position:absolute;
     top:2px;
@@ -516,7 +520,7 @@
   /* ===== Partners ===== */
   .partners{
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    grid-template-columns:repeat(3, minmax(0,1fr));
     gap:14px;
   }
   .partner{
@@ -531,6 +535,50 @@
     gap:12px;
   }
   .partner .p-dot{width:8px;height:8px;border-radius:50%;background:var(--indigo);flex-shrink:0;}
+  .partner{line-height:1.5;}
+  .partner .p-name{min-width:0;overflow-wrap:anywhere;}
+  @media (max-width:520px){
+    .partners{gap:8px;}
+    .partner{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px 10px;font-size:12.5px;position:relative;}
+    .partner .p-ext{position:absolute;top:10px;right:8px;width:12px;height:12px;margin:0;}
+  }
+  a.partner-link{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .partner .p-ext{width:15px;height:15px;margin-left:auto;flex-shrink:0;color:var(--ink-faint);}
+  a.partner-link:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;}
+  a.partner-link:active{border-color:var(--indigo);}
+
+  /* ===== External-link confirm dialog ===== */
+  .leave-dialog{
+    position:fixed;top:0;left:0;right:0;bottom:0;z-index:210;
+    background:rgba(8,9,12,0.6);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    overscroll-behavior:contain;
+    opacity:0;visibility:hidden;transition:opacity .2s ease;
+  }
+  .leave-dialog.open{opacity:1;visibility:visible;}
+  .leave-box{
+    width:100%;max-width:420px;
+    background:var(--paper);color:var(--ink);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-hover);
+    padding:24px 22px 20px;
+    max-height:90vh;max-height:90dvh;overflow-y:auto;
+  }
+  .leave-box h4{font-size:17px;margin-bottom:10px;}
+  .leave-box p{margin:0 0 8px;font-size:14px;color:var(--ink-soft);line-height:1.8;}
+  .leave-name{font-weight:700;color:var(--ink);overflow-wrap:anywhere;}
+  .leave-url{font-size:12px;color:var(--ink-faint);overflow-wrap:anywhere;word-break:break-all;}
+  .leave-actions{display:flex;gap:10px;margin-top:18px;}
+  .leave-actions button, .leave-actions a{
+    flex:1;min-height:46px;padding:10px 12px;
+    font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;
+    border-radius:var(--radius);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .leave-cancel{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .leave-go{background:var(--indigo);color:#fff;border:1px solid var(--indigo);}
+  .leave-actions :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;}
 
   /* ===== Reflector Workshop ===== */
   .reflector-grid{
@@ -894,6 +942,10 @@
     align-items:start;
   }
   .announce-flyer{margin-top:10px;}
+  .announce-links{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .announce-links li{margin:0;font-size:14px;line-height:1.7;min-width:0;}
+  .announce-links a{display:inline-block;max-width:100%;color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+  .announce-main{min-width:0;}
   .safety-note{
     margin-top:20px;
     padding:16px 18px;
@@ -1165,7 +1217,7 @@
         <div class="div"></div>
         <div class="row status-row">
           <span><span class="pulse-dot" aria-hidden="true"></span>在籍メンバー</span>
-          <b>総勢135名（1依頼あたり5〜16名で活動中）</b>
+          <b>総勢135名　1依頼辺り1~10名（時期・内容によって柔軟に対応）</b>
         </div>
       </div>
     </div>
@@ -1334,6 +1386,9 @@
               <div>会場<b>イオンモール高松 1階 スターバックス横 催事スペース</b></div>
               <div>参加費<b>無料</b></div>
             </div>
+            <ul class="announce-links" aria-label="イベントの関連リンク">
+              <li><a href="https://www.kagawa-u.ac.jp/35342/" target="_blank" rel="noopener">イベントの詳細を見る（香川大学ウェブサイト）<span aria-hidden="true"> ↗</span></a></li>
+            </ul>
           </div>
           <figure class="step-photo announce-flyer">
             <img class="lightbox-img" src="images/event-traffic-day.jpg" width="1100" height="1556" alt="「家族で体験！交通安全DAY」のチラシ。12月12日（土）11時から15時、イオンモール高松1階スターバックス横催事スペース、参加費無料" loading="lazy">
@@ -1679,14 +1734,13 @@
         <p>行政・警察・学校・大学など、多くの団体と協力しながら活動しています。</p>
       </div>
       <div class="partners reveal">
-        <div class="partner"><span class="p-dot"></span>香川県</div>
-        <div class="partner"><span class="p-dot"></span>香川県警察本部</div>
-        <div class="partner"><span class="p-dot"></span>さぬき警察署</div>
-        <div class="partner"><span class="p-dot"></span>さぬき市役所</div>
-        <div class="partner"><span class="p-dot"></span>高松市役所</div>
-        <div class="partner"><span class="p-dot"></span>志度小学校</div>
-        <div class="partner"><span class="p-dot"></span>徳島文理大学</div>
-        <div class="partner"><span class="p-dot"></span>香川大学 防犯パトロール隊</div>
+        <a class="partner partner-link" href="https://www.pref.kagawa.lg.jp/" data-ext-name="香川県" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">香川県</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.pref.kagawa.lg.jp/police/" data-ext-name="香川県警察本部" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">香川県警察本部</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.pref.kagawa.lg.jp/police/oshirase/sanuki/" data-ext-name="さぬき警察署" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">さぬき警察署</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.city.sanuki.lg.jp/" data-ext-name="さぬき市役所" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">さぬき市役所</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.city.takamatsu.kagawa.jp/index.html" data-ext-name="高松市役所" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">高松市役所</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.fureai-cloud.jp/shido-e" data-ext-name="志度小学校" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">志度小学校</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="partner partner-link" href="https://www.kagawa-u.ac.jp/" data-ext-name="香川大学" target="_blank" rel="noopener noreferrer"><span class="p-dot"></span><span class="p-name">香川大学</span><svg class="p-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
         <div class="partner"><span class="p-dot"></span>香川県内 各市町村役場</div>
         <div class="partner"><span class="p-dot"></span>香川県内 その他各種団体</div>
       </div>
@@ -1751,6 +1805,18 @@
     <img id="lightboxImg" src="" alt="">
     <figcaption id="lightboxCaption"></figcaption>
   </figure>
+</div>
+
+<div class="leave-dialog" id="leaveDialog" role="alertdialog" aria-modal="true" aria-hidden="true" aria-labelledby="leaveTitle" aria-describedby="leaveDesc">
+  <div class="leave-box">
+    <h4 id="leaveTitle">外部サイトへ移動します</h4>
+    <p id="leaveDesc">「<span class="leave-name" id="leaveName"></span>」の公式サイトを新しいタブで開きます。移動してよろしいですか？</p>
+    <p class="leave-url" id="leaveUrl"></p>
+    <div class="leave-actions">
+      <button type="button" class="leave-cancel" id="leaveCancel">キャンセル</button>
+      <a class="leave-go" id="leaveGo" href="#" target="_blank" rel="noopener noreferrer">移動する</a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1906,6 +1972,38 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  // external partner links: ask before leaving the site
+  const leaveDialog = document.getElementById('leaveDialog');
+  const leaveName = document.getElementById('leaveName');
+  const leaveUrl = document.getElementById('leaveUrl');
+  const leaveGo = document.getElementById('leaveGo');
+  const leaveCancel = document.getElementById('leaveCancel');
+  let leaveFrom = null;
+
+  function openLeave(a){
+    leaveFrom = a;
+    leaveName.textContent = a.getAttribute('data-ext-name') || a.textContent.trim();
+    leaveUrl.textContent = a.href;
+    leaveGo.href = a.href;
+    leaveDialog.classList.add('open');
+    leaveDialog.setAttribute('aria-hidden', 'false');
+    leaveCancel.focus();
+  }
+  function closeLeave(){
+    leaveDialog.classList.remove('open');
+    leaveDialog.setAttribute('aria-hidden', 'true');
+    if (leaveFrom) leaveFrom.focus();
+  }
+  document.querySelectorAll('a.partner-link').forEach(a => {
+    a.addEventListener('click', (e) => { e.preventDefault(); openLeave(a); });
+  });
+  leaveCancel.addEventListener('click', closeLeave);
+  leaveGo.addEventListener('click', () => { setTimeout(closeLeave, 0); });
+  leaveDialog.addEventListener('click', (e) => { if (e.target === leaveDialog) closeLeave(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && leaveDialog.classList.contains('open')) closeLeave();
   });
 </script>
 
